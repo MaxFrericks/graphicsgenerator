@@ -164,6 +164,6 @@ if st.button("Generate Graphics"):
             st.download_button(
                 label="⬇️ Download All as ZIP",
                 data=zip_buffer.getvalue(),
-                file_name="processed_images.zip",
+                file_name="generated_graphics.zip",
                 mime="application/zip"
             )
