@@ -7,14 +7,16 @@ import zipfile
 st.set_page_config(
     page_title="Graphics Generator",   # title in browser tab
     page_icon="🖼️",                     # emoji or image path
-    layout="centered",                      # "centered" or "wide"
-    initial_sidebar_state="expanded"   # "collapsed", "expanded", "auto"
+    layout="centered",                  # "centered" or "wide"
+    initial_sidebar_state="expanded"    # "collapsed", "expanded", "auto"
 )
 
 # ==== DEFAULT CONFIG (shadow fixed) ====
 SHADOW_OFFSET = (15, 15)
 SHADOW_BLUR = 10
 SHADOW_OPACITY = 120
+
+TARGET_BG_SIZE = (3840, 2160)  # Fixed background size
 
 # ==== FUNCTIONS ====
 
@@ -72,7 +74,6 @@ def add_shadow(background: Image.Image, img: Image.Image,
 
 st.title("🖼️ Graphics Generator")
 
-# Descriptive paragraph
 st.markdown("""
 This application allows you to upload screenshots and turn them into graphics you could use for video's.  
 It automatically resizes your screenshots, adds a rounded border with a shadow, and places them on your background to create polished graphics.  
@@ -103,11 +104,13 @@ st.session_state['corner_radius'] = corner_radius
 uploaded_bg = st.file_uploader("Upload Background Image", type=["png", "jpg", "jpeg"])
 uploaded_images = st.file_uploader("Upload Screenshots", type=["png", "jpg", "jpeg"], accept_multiple_files=True)
 
-# Default background
+# ==== FIXED 3840x2160 BACKGROUND ====
 if uploaded_bg:
     background = Image.open(uploaded_bg).convert("RGBA")
+    # Resize to fixed 3840x2160
+    background = background.resize(TARGET_BG_SIZE, Image.Resampling.LANCZOS)
 else:
-    background = Image.new("RGBA", (max_width, max_height), (255, 255, 255, 255))
+    background = Image.new("RGBA", TARGET_BG_SIZE, (255, 255, 255, 255))
 
 # ==== Style the Generate Images button ====
 st.markdown("""
