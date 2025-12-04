@@ -3,6 +3,14 @@ from PIL import Image, ImageDraw, ImageFilter
 import io
 import zipfile
 
+# === SET PAGE CONFIG FIRST ===
+st.set_page_config(
+    page_title="Graphics Generator",   # title in browser tab
+    page_icon="🖼️",                     # emoji or image path
+    layout="centered",                      # "centered" or "wide"
+    initial_sidebar_state="expanded"   # "collapsed", "expanded", "auto"
+)
+
 # ==== DEFAULT CONFIG (shadow fixed) ====
 SHADOW_OFFSET = (15, 15)
 SHADOW_BLUR = 10
@@ -62,7 +70,7 @@ def add_shadow(background: Image.Image, img: Image.Image,
 
 # ==== STREAMLIT UI ====
 
-st.title("📸 Graphics Generator")
+st.title("🖼️ Graphics Generator")
 
 # Descriptive paragraph
 st.markdown("""
